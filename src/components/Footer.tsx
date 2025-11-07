@@ -1,104 +1,63 @@
-import { Facebook, Instagram, Twitter, Youtube } from 'lucide-react';
+import { Instagram } from 'lucide-react';
 
 export default function Footer() {
+  const currentYear = new Date().getFullYear();
+
   return (
-    <footer className="bg-zinc-950 border-t border-zinc-800 py-12 px-4">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+    <footer className="bg-[#0E0E0E] border-t border-zinc-900 pt-20 pb-8 px-4 font-['Arial']">
+      <div className="max-w-[1240px] mx-auto">
+        {/* Grid Principal - Simplificado para 3 colunas */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-24 mb-16">
+          
+          {/* Coluna 1: Logo e Slogan */}
           <div>
-            <div className="text-3xl font-bold bg-gradient-to-r from-green-400 via-blue-500 to-cyan-400 bg-clip-text text-transparent mb-4">
-              strimee+
+            <div className="text-2xl font-bold bg-gradient-to-r from-[#8A00AD] to-[#1BA6EC] bg-clip-text text-transparent mb-6">
+              Kstream
             </div>
-            <p className="text-gray-400 text-sm">
-              Televisão ilimitada, como você nunca viu.
+            <p className="text-zinc-400 text-sm leading-relaxed max-w-xs">
+              Televisão ilimitada, como você nunca viu. Milhares de conteúdos em um só lugar.
             </p>
           </div>
 
+          {/* Coluna 2: Navegação Rápida */}
           <div>
-            <h4 className="text-white font-semibold mb-4">Produtos</h4>
-            <ul className="space-y-2 text-gray-400 text-sm">
+            <h4 className="text-white font-bold mb-6 text-sm uppercase tracking-wider">Navegação</h4>
+            <ul className="space-y-4 text-zinc-400 text-sm">
               <li>
-                <a href="#" className="hover:text-white transition-colors">
-                  Plataformas
-                </a>
+                <a href="#platforms" className="hover:text-white transition-colors">Plataformas</a>
               </li>
               <li>
-                <a href="#" className="hover:text-white transition-colors">
-                  Catálogo
-                </a>
+                <a href="#catalog" className="hover:text-white transition-colors">Catálogo</a>
               </li>
               <li>
-                <a href="#" className="hover:text-white transition-colors">
-                  Planos
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-white transition-colors">
-                  Aplicativo
-                </a>
+                <a href="#plans" className="hover:text-white transition-colors">Planos</a>
               </li>
             </ul>
           </div>
 
+          {/* Coluna 3: Siga-nos (Apenas Instagram) */}
           <div>
-            <h4 className="text-white font-semibold mb-4">Suporte</h4>
-            <ul className="space-y-2 text-gray-400 text-sm">
-              <li>
-                <a href="#" className="hover:text-white transition-colors">
-                  Central de Ajuda
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-white transition-colors">
-                  Contato
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-white transition-colors">
-                  Termos de Uso
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-white transition-colors">
-                  Política de Privacidade
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-white font-semibold mb-4">Redes Sociais</h4>
+            <h4 className="text-white font-bold mb-6 text-sm uppercase tracking-wider">Siga-nos</h4>
             <div className="flex gap-4">
               <a
-                href="#"
-                className="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center text-gray-400 hover:text-white hover:bg-zinc-800 transition-all"
+                href="https://www.instagram.com/ktv.canais"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center text-zinc-400 hover:text-white hover:bg-zinc-800 transition-all border border-zinc-800 hover:border-zinc-700"
+                aria-label="Instagram"
               >
-                <Facebook size={20} />
-              </a>
-              <a
-                href="#"
-                className="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center text-gray-400 hover:text-white hover:bg-zinc-800 transition-all"
-              >
-                <Instagram size={20} />
-              </a>
-              <a
-                href="#"
-                className="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center text-gray-400 hover:text-white hover:bg-zinc-800 transition-all"
-              >
-                <Twitter size={20} />
-              </a>
-              <a
-                href="#"
-                className="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center text-gray-400 hover:text-white hover:bg-zinc-800 transition-all"
-              >
-                <Youtube size={20} />
+                <Instagram size={18} />
               </a>
             </div>
           </div>
         </div>
 
-        <div className="pt-8 border-t border-zinc-800 text-center text-gray-400 text-sm">
-          <p>&copy; 2024 Strimee+. Todos os direitos reservados.</p>
+        {/* Barra Inferior - Copyright */}
+        <div className="pt-8 border-t border-zinc-900 flex flex-col md:flex-row justify-between items-center text-zinc-500 text-sm">
+          <p>&copy; 2015 Kstream. Todos os direitos reservados.</p>
+          <p className="mt-2 md:mt-0">
+            Feito com <span className="text-[#8A00AD]">♥</span> para você assistir melhor.
+          </p>
         </div>
       </div>
     </footer>

@@ -1,61 +1,67 @@
 import { useState } from 'react';
-import { Tv, Film, Play, Video, Monitor, Radio } from 'lucide-react';
 
 const services = [
-  { name: 'Netflix', icon: Tv },
-  { name: 'Prime Video', icon: Film },
-  { name: 'Disney+', icon: Play },
-  { name: 'HBO Max', icon: Video },
-  { name: 'Apple TV+', icon: Monitor },
-  { name: 'Paramount+', icon: Radio },
-  { name: 'Peacock', icon: Tv },
-  { name: 'Hulu', icon: Film },
-  { name: 'Star+', icon: Play },
-  { name: 'Crunchyroll', icon: Video },
-  { name: 'Discovery+', icon: Monitor },
-  { name: 'Globoplay', icon: Radio },
+  { name: 'Paramount+', logo: 'https://res.cloudinary.com/dajdn7nqw/image/upload/v1762536802/paramont_tnnji1.png' },
+  { name: 'HBO Max', logo: 'https://res.cloudinary.com/dajdn7nqw/image/upload/v1762536802/max_swadn1.png' },
+  { name: 'Disney+', logo: 'https://res.cloudinary.com/dajdn7nqw/image/upload/v1762536803/684f433b7e069a32bfcaa1df_streams_logos-10_zkka3v.avif' },
+  { name: 'Prime Video', logo: 'https://res.cloudinary.com/dajdn7nqw/image/upload/v1762536799/primevideo_cmjp27.png' },
+  { name: 'Netflix', logo: 'https://res.cloudinary.com/dajdn7nqw/image/upload/v1762536797/netflix_yusmgq.png' },
+  { name: 'Telecine', logo: 'https://res.cloudinary.com/dajdn7nqw/image/upload/v1762536797/telecine_fir9su.png' },
+  { name: 'Looke', logo: 'https://res.cloudinary.com/dajdn7nqw/image/upload/v1762536796/loocke_vpo1tf.png' },
+  { name: 'Crunchyroll', logo: 'https://res.cloudinary.com/dajdn7nqw/image/upload/v1762536794/chunchyroll_uxl5kt.png' },
+  { name: 'Rakuten Viki', logo: 'https://res.cloudinary.com/dajdn7nqw/image/upload/v1762536794/rakuten_mbsefx.png' },
+  { name: 'Apple TV+', logo: 'https://res.cloudinary.com/dajdn7nqw/image/upload/v1762536793/apple_z7vogl.png' },
+  // Troquei para uma URL pública do Premiere que geralmente tem fundo transparente e funciona bem com filtros
+  { name: 'Premiere', logo: 'https://res.cloudinary.com/dajdn7nqw/image/upload/v1762539209/premiere_l4mqsv.png' },
+  { name: '+18', logo: 'https://res.cloudinary.com/dajdn7nqw/image/upload/v1762536792/18_jtfvhh.png' },
 ];
 
 export default function StreamingServices() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   return (
-    <section className="py-20 px-4 bg-zinc-950">
-      <div className="max-w-7xl mx-auto">
-        <h2 className="text-3xl md:text-5xl font-bold text-center text-white mb-6">
-          Menos custo,{' '}
-          <span className="bg-gradient-to-r from-green-400 via-blue-500 to-cyan-400 bg-clip-text text-transparent">
-            mais controle
-          </span>
-        </h2>
-        <p className="text-xl text-gray-400 text-center mb-16">
-          Todos os seus streamings favoritos em um só lugar
-        </p>
+    <section className="py-32 px-4 bg-[#0E0E0E] font-['Arial']">
+      <div className="max-w-[1240px] mx-auto flex flex-col lg:flex-row gap-16 items-center">
+        
+        {/* Texto Lateral */}
+        <div className="lg:w-1/3 text-left">
+          <p className="text-[#666666] text-[13px] font-bold tracking-[0.2em] mb-4 uppercase">
+            VOCÊ ECONOMIZA MUITO
+          </p>
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+            <span className="bg-gradient-to-r from-[#8A00AD] to-[#1BA6EC] bg-clip-text text-transparent">
+              Menos custo,
+            </span>
+            <br />
+            mais controle.
+            <br />
+            Tudo no mesmo lugar.
+          </h2>
+          <p className="text-gray-400 text-lg leading-relaxed">
+            Chega de pagar várias contas. Com o KStream você economiza <strong className="text-white">R$3.876</strong> por ano. Com uma única assinatura, você tem acesso a todos os streaming, pague uma leve todos.
+          </p>
+        </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6">
-          {services.map((service, index) => {
-            const Icon = service.icon;
-            return (
-              <div
-                key={index}
-                onMouseEnter={() => setHoveredIndex(index)}
-                onMouseLeave={() => setHoveredIndex(null)}
-                className="group flex flex-col items-center justify-center p-8 bg-zinc-900 rounded-xl border border-zinc-800 transition-all duration-300"
-                style={{
-                  opacity: hoveredIndex === null || hoveredIndex === index ? 1 : 0.4,
-                  transform: hoveredIndex === index ? 'scale(1.05)' : 'scale(1)',
-                }}
-              >
-                <Icon
-                  size={48}
-                  className="text-gray-500 group-hover:text-blue-400 transition-colors mb-3"
-                />
-                <span className="text-sm text-gray-400 group-hover:text-white transition-colors text-center">
-                  {service.name}
-                </span>
-              </div>
-            );
-          })}
+        {/* Grid de Logos */}
+        <div className="lg:w-2/3 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {services.map((service, index) => (
+            <div
+              key={index}
+              onMouseEnter={() => setHoveredIndex(index)}
+              onMouseLeave={() => setHoveredIndex(null)}
+              className="group relative h-[120px] md:h-[136px] w-full flex items-center justify-center p-6 bg-transparent rounded-xl border border-zinc-800 transition-all duration-300 hover:border-zinc-600"
+              style={{
+                opacity: hoveredIndex === null || hoveredIndex === index ? 1 : 0.3,
+              }}
+            >
+              <img
+                src={service.logo}
+                alt={service.name}
+                // Filtros aplicados para garantir que logos coloridas ou pretas fiquem brancas
+                className="max-w-[80%] max-h-[60%] object-contain brightness-0 invert opacity-70 group-hover:opacity-100 transition-all"
+              />
+            </div>
+          ))}
         </div>
       </div>
     </section>

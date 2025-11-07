@@ -1,109 +1,161 @@
-import { Check, Star } from 'lucide-react';
+import { Check } from 'lucide-react';
+
+// Gradiente padrão definido para reutilização
+const standardGradient = 'bg-gradient-to-r from-[#8A00AD] to-[#1BA6EC]';
+const textGradient = 'bg-gradient-to-r from-[#8A00AD] to-[#1BA6EC] bg-clip-text text-transparent';
 
 const plans = [
   {
-    name: 'Basic',
-    price: 'R$ 39,90',
-    period: 'mensal',
+    name: 'Plano Basic',
+    period: 'Mensal',
+    price: '29,90',
+    originalPrice: null,
     features: [
       'Acesso em 1 tela',
-      'Qualidade HD',
-      'Catálogo completo',
-      'Cancele quando quiser',
-      'Suporte por email',
+      'Mais de 10.000 Canais e 80.000 Filmes e Séries.',
+      'Tudo em SD/HD/FHD/4K',
+      'Assista no Smartphone/Tablet/TV/TV BOX/Chromecast ou PC.',
+      'Acesso mensal',
     ],
     highlighted: false,
+    buttonStyle: 'bg-white text-black hover:bg-gray-200',
   },
   {
-    name: 'Premium Vitalício',
-    price: 'R$ 183,90',
-    period: 'pagamento único',
+    name: 'Plano Casal',
+    period: 'Mensal',
+    price: '59,90',
+    originalPrice: '79,96', // Preço original adicionado
     features: [
-      'Acesso em 4 telas simultâneas',
-      'Qualidade 4K Ultra HD',
-      'Catálogo completo + exclusivos',
-      'Download ilimitado',
-      'Suporte prioritário 24/7',
-      'Sem mensalidades para sempre',
+      'Acesso em até 2 telas simultâneas',
+      'Mais de 10.000 Canais e 80.000 Filmes e Séries.',
+      'Tudo em FHD/4K',
+      'Assista no Smartphone/Tablet/TV/TV BOX/Chromecast ou PC.',
+      'Acesso mensal',
     ],
-    highlighted: true,
-    badge: 'MELHOR VALOR',
+    highlighted: true, // Apenas este destacado
+    badge: 'MAIS VENDIDO',
+    buttonStyle: `${standardGradient} text-white hover:opacity-90`,
   },
+  {
+    name: 'Plano Família',
+    period: 'Mensal',
+    price: '89,90',
+    originalPrice: '129,96', // Preço original adicionado
+    features: [
+      'Acesso em até 4 telas simultâneas',
+      'Mais de 10.000 Canais e 80.000 Filmes e Séries.',
+      'Tudo em FHD/4K',
+      'Assista no Smartphone/Tablet/TV/TV BOX/Chromecast ou PC.',
+      'Acesso mensal',
+    ],
+    highlighted: false, // Removido destaque deste
+    badge: 'MELHOR CUSTO',
+    buttonStyle: `${standardGradient} text-white hover:opacity-90`,
+  },
+];
+
+const platformLogos = [
+  'https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Max_logo.svg/2560px-Max_logo.svg.png',
+  'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Disney%2B_logo.svg/2560px-Disney%2B_logo.svg.png',
+  'https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Amazon_Prime_Video_logo.svg/2560px-Amazon_Prime_Video_logo.svg.png',
+  'https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Netflix_2015_logo.svg/2560px-Netflix_2015_logo.svg.png',
+  'https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Apple_TV_Plus_Logo.svg/2560px-Apple_TV_Plus_Logo.svg.png',
 ];
 
 export default function Plans() {
   return (
-    <section id="plans" className="py-20 px-4 bg-zinc-900">
-      <div className="max-w-7xl mx-auto">
-        <h2 className="text-3xl md:text-5xl font-bold text-center text-white mb-6">
-          Escolha o{' '}
-          <span className="bg-gradient-to-r from-green-400 via-blue-500 to-cyan-400 bg-clip-text text-transparent">
-            plano ideal
-          </span>{' '}
-          para você
-        </h2>
-        <p className="text-xl text-gray-400 text-center mb-16">
-          Sem taxas ocultas. Cancele quando quiser.
-        </p>
+    <section id="plans" className="py-32 px-4 bg-[#0E0E0E] font-['Arial']">
+      <div className="max-w-[1240px] mx-auto">
+        <div className="text-center mb-20">
+          <p className="text-[#666666] text-[13px] font-bold tracking-[0.2em] mb-4 uppercase">
+            PLANOS
+          </p>
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+            Escolha o{' '}
+            <span className={textGradient}>
+              seu plano
+            </span>
+          </h2>
+          <p className="text-gray-400 max-w-3xl mx-auto text-lg">
+            Com o KStream, você tem acesso a todos os canais abertos, pagos e streamings que ama. Você aproveita muito mais, por muito menos. Confira os planos abaixo:
+          </p>
+        </div>
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-          {plans.map((plan) => (
+        <div className="grid md:grid-cols-3 gap-8">
+          {plans.map((plan, index) => (
             <div
-              key={plan.name}
-              className={`relative p-8 rounded-2xl border-2 transition-all ${
-                plan.highlighted
-                  ? 'border-blue-500 bg-gradient-to-br from-zinc-900 to-blue-950/30 scale-105'
-                  : 'border-zinc-800 bg-zinc-950 hover:border-zinc-700'
+              key={index}
+              className={`relative p-8 rounded-2xl bg-[#141414] border flex flex-col transition-all duration-300 ${
+                plan.highlighted ? 'border-[#1BA6EC] shadow-lg shadow-[#1BA6EC]/10' : 'border-zinc-800 hover:border-zinc-700'
               }`}
             >
               {plan.badge && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-                  <div className="flex items-center gap-2 px-4 py-1 bg-gradient-to-r from-green-400 via-blue-500 to-cyan-400 rounded-full text-white text-sm font-bold">
-                    <Star size={16} fill="currentColor" />
+                <div className="absolute top-8 right-8">
+                  <span className={`px-4 py-1.5 rounded-full ${standardGradient} text-white text-xs font-bold uppercase tracking-wider`}>
                     {plan.badge}
-                  </div>
+                  </span>
                 </div>
               )}
 
-              <div className="text-center mb-8">
-                <h3 className="text-2xl font-bold text-white mb-2">
-                  {plan.name}
-                </h3>
-                <div className="flex items-baseline justify-center gap-2">
-                  <span className="text-5xl font-bold text-white">
-                    {plan.price}
-                  </span>
+              <div className="mb-8">
+                <h3 className="text-xl font-bold text-white mb-1">{plan.name}</h3>
+                <p className="text-gray-400 text-sm mb-6">{plan.period}</p>
+                
+                {/* Preço com Desconto */}
+                <div className="flex flex-col">
+                  {plan.originalPrice && (
+                    <span className="text-gray-500 text-sm line-through mb-1">
+                      R$ {plan.originalPrice}
+                    </span>
+                  )}
+                  <div className="flex items-baseline">
+                    <span className="text-lg text-gray-400 mr-1">R$</span>
+                    <span className="text-5xl font-bold text-white">{plan.price}</span>
+                    <span className="text-gray-400 ml-1">/mês</span>
+                  </div>
                 </div>
-                <p className="text-gray-400 mt-2">{plan.period}</p>
               </div>
 
-              <ul className="space-y-4 mb-8">
-                {plan.features.map((feature, index) => (
-                  <li key={index} className="flex items-start gap-3">
-                    <div className="mt-1">
-                      <Check
-                        size={20}
-                        className={
-                          plan.highlighted
-                            ? 'text-blue-400'
-                            : 'text-green-400'
-                        }
-                      />
+              <button
+                className={`w-full py-4 rounded-full font-bold text-sm tracking-widest uppercase mb-8 transition-all ${plan.buttonStyle}`}
+              >
+                ASSINAR AGORA
+              </button>
+
+              <div className="mb-8 p-4 bg-[#1A1A1A] rounded-xl">
+                <div className="flex justify-between items-center mb-4 text-xs">
+                  <span className="text-gray-300">Inclui:</span>
+                  {/* "+12 plataformas" agora com gradiente */}
+                  <span className={`font-bold ${textGradient}`}>+12 plataformas</span>
+                </div>
+                <div className="flex justify-between gap-2">
+                  {platformLogos.map((logo, i) => (
+                    <div key={i} className="bg-[#252525] p-1.5 rounded-md w-10 h-8 flex items-center justify-center">
+                      <img src={logo} alt="Platform" className="max-w-full max-h-full object-contain brightness-0 invert opacity-70" />
                     </div>
-                    <span className="text-gray-300">{feature}</span>
+                  ))}
+                </div>
+              </div>
+
+              <ul className="space-y-4 mt-auto">
+                {plan.features.map((feature, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    {/* Check colorido para TODOS os planos */}
+                    <div className="mt-0.5 flex-shrink-0">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                          <linearGradient id="checkGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stopColor="#8A00AD" />
+                            <stop offset="100%" stopColor="#1BA6EC" />
+                          </linearGradient>
+                        </defs>
+                        <path d="M20 6L9 17L4 12" stroke="url(#checkGradient)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                    </div>
+                    <span className="text-gray-400 text-sm leading-relaxed">{feature}</span>
                   </li>
                 ))}
               </ul>
-
-              <button
-                className={`w-full py-4 rounded-full font-semibold text-lg transition-all ${
-                  plan.highlighted
-                    ? 'bg-gradient-to-r from-green-400 via-blue-500 to-cyan-400 text-white hover:shadow-2xl hover:shadow-blue-500/50'
-                    : 'bg-white text-zinc-950 hover:bg-gray-100'
-                }`}
-              >
-                ASSINAR {plan.name.toUpperCase()}
-              </button>
             </div>
           ))}
         </div>
