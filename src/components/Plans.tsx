@@ -36,7 +36,7 @@ const plans = [
     highlighted: true, // Apenas este destacado
     badge: 'MAIS VENDIDO',
     buttonStyle: `${standardGradient} text-white hover:opacity-90`,
-    checkoutLink: 'https://pay.cakto.com.br/3cqrnva',
+    checkoutLink: 'https://pay.cakto.com.br/vdci2ax_646414',
   },
   {
     name: 'Plano Família',
@@ -53,7 +53,7 @@ const plans = [
     highlighted: false, // Removido destaque deste
     badge: 'MELHOR CUSTO',
     buttonStyle: 'bg-white text-black hover:bg-gray-200', // Alterado para branco
-    checkoutLink: 'https://pay.cakto.com.br/ay9sxoj',
+    checkoutLink: 'https://pay.cakto.com.br/zbyu4hu_646421',
   },
 ];
 
