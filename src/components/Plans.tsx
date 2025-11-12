@@ -19,7 +19,7 @@ const plans = [
     ],
     highlighted: false,
     buttonStyle: 'bg-white text-black hover:bg-gray-200',
-    checkoutLink: 'https://www.ggcheckout.com/checkout/v2/HU0go9iHg6w5F1CdiVYR',
+    checkoutLink: 'https://pay.cakto.com.br/k6ni6pm_646372',
   },
   {
     name: 'Plano Casal',
@@ -36,7 +36,7 @@ const plans = [
     highlighted: true, // Apenas este destacado
     badge: 'MAIS VENDIDO',
     buttonStyle: `${standardGradient} text-white hover:opacity-90`,
-    checkoutLink: 'https://www.ggcheckout.com/checkout/v2/Ja3fmP3La9OdlcQHIlNT',
+    checkoutLink: 'https://pay.cakto.com.br/3cqrnva',
   },
   {
     name: 'Plano Família',
@@ -53,7 +53,7 @@ const plans = [
     highlighted: false, // Removido destaque deste
     badge: 'MELHOR CUSTO',
     buttonStyle: 'bg-white text-black hover:bg-gray-200', // Alterado para branco
-    checkoutLink: 'https://www.ggcheckout.com/checkout/v2/IJxFoQzRKuSq7g4i0BBV',
+    checkoutLink: 'https://pay.cakto.com.br/ay9sxoj',
   },
 ];
 
