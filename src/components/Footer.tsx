@@ -40,7 +40,7 @@ export default function Footer() {
             <h4 className="text-white font-bold mb-6 text-sm uppercase tracking-wider">Siga-nos</h4>
             <div className="flex gap-4">
               <a
-                href="https://www.instagram.com/ktv.canais"
+                href="https://www.instagram.com/kstream.br"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center text-zinc-400 hover:text-white hover:bg-zinc-800 transition-all border border-zinc-800 hover:border-zinc-700"

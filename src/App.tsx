@@ -9,7 +9,7 @@ import Plans from './components/Plans';
 import FAQ from './components/FAQ';
 import Retention from './components/Retention';
 import Footer from './components/Footer';
-import WhatsAppButton from './components/WhatsAppButton';
+// WhatsAppButton removido da importação
 
 function App() {
   return (
@@ -25,7 +25,7 @@ function App() {
       <Retention />
       <FAQ /> {/* FAQ movido para depois de Retention */}
       <Footer />
-      <WhatsAppButton />
+      {/* WhatsAppButton removido da renderização */}
     </div>
   );
 }

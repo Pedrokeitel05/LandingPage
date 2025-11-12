@@ -33,7 +33,7 @@ const platforms = [
 
 export default function Platforms() {
   return (
-    <section id="install" className="py-32 px-4 bg-[#0E0E0E] font-['Arial']">
+    <section id="platforms" className="py-32 px-4 bg-[#0E0E0E] font-['Arial']">
       <div className="max-w-5xl mx-auto text-center">
         {/* Subtítulo Superior */}
         <p className="text-[#666666] text-[13px] font-bold tracking-[0.2em] mb-4 uppercase">

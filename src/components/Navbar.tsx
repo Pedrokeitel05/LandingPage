@@ -27,9 +27,13 @@ export default function Navbar() {
 
           {/* Botão */}
           <div className="flex-shrink-0">
-            <button className="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#8A00AD] to-[#1BA6EC] text-white text-[11.6px] font-bold tracking-wider hover:opacity-90 transition-opacity border-[1.5px] border-white">
+            {/* Alterado para 'a' tag e removida a classe 'tracking-wider' para simplificar o estilo bold. Adicionado 'font-extrabold' para garantir negrito. */}
+            <a
+              href="#plans"
+              className="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#8A00AD] to-[#1BA6EC] text-white text-[11.6px] font-extrabold uppercase hover:opacity-90 transition-opacity border-[1.5px] border-white"
+            >
               ASSINAR AGORA
-            </button>
+            </a>
           </div>
         </div>
 

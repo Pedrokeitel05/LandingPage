@@ -19,6 +19,7 @@ const plans = [
     ],
     highlighted: false,
     buttonStyle: 'bg-white text-black hover:bg-gray-200',
+    checkoutLink: 'https://www.ggcheckout.com/checkout/v2/HU0go9iHg6w5F1CdiVYR',
   },
   {
     name: 'Plano Casal',
@@ -35,11 +36,12 @@ const plans = [
     highlighted: true, // Apenas este destacado
     badge: 'MAIS VENDIDO',
     buttonStyle: `${standardGradient} text-white hover:opacity-90`,
+    checkoutLink: 'https://www.ggcheckout.com/checkout/v2/Ja3fmP3La9OdlcQHIlNT',
   },
   {
     name: 'Plano Família',
     period: 'Mensal',
-    price: '89,90',
+    price: '109,90', // Alterado de 89,90 para 109,90
     originalPrice: '129,96', // Preço original adicionado
     features: [
       'Acesso em até 4 telas simultâneas',
@@ -50,7 +52,8 @@ const plans = [
     ],
     highlighted: false, // Removido destaque deste
     badge: 'MELHOR CUSTO',
-    buttonStyle: `${standardGradient} text-white hover:opacity-90`,
+    buttonStyle: 'bg-white text-black hover:bg-gray-200', // Alterado para branco
+    checkoutLink: 'https://www.ggcheckout.com/checkout/v2/IJxFoQzRKuSq7g4i0BBV',
   },
 ];
 
@@ -116,11 +119,15 @@ export default function Plans() {
                 </div>
               </div>
 
-              <button
-                className={`w-full py-4 rounded-full font-bold text-sm tracking-widest uppercase mb-8 transition-all ${plan.buttonStyle}`}
+              {/* Botão de Assinatura agora usa um link de âncora */}
+              <a 
+                href={plan.checkoutLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`w-full py-4 rounded-full font-bold text-sm tracking-widest uppercase mb-8 transition-all text-center ${plan.buttonStyle}`}
               >
                 ASSINAR AGORA
-              </button>
+              </a>
 
               <div className="mb-8 p-4 bg-[#1A1A1A] rounded-xl">
                 <div className="flex justify-between items-center mb-4 text-xs">
