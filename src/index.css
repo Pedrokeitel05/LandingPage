@@ -85,3 +85,13 @@
 *::-webkit-scrollbar-thumb:hover {
   background-color: #8A00AD; /* Roxo da marca no hover */
 }
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+}

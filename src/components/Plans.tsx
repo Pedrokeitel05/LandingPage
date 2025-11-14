@@ -65,9 +65,24 @@ const platformLogos = [
   'https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Apple_TV_Plus_Logo.svg/2560px-Apple_TV_Plus_Logo.svg.png',
 ];
 
+// (AJUSTADO) Função de ordem para mobile (Casal > Família > Básico)
+const getOrderClassName = (index: number) => {
+  switch (index) {
+    case 0: // Plano Basic (original)
+      return 'order-3 md:order-1'; // Mobile: 3º, Desktop: 1º
+    case 1: // Plano Casal (original)
+      return 'order-1 md:order-2'; // Mobile: 1º, Desktop: 2º
+    case 2: // Plano Família (original)
+      return 'order-2 md:order-3'; // Mobile: 2º, Desktop: 3º
+    default:
+      return '';
+  }
+};
+
 export default function Plans() {
   return (
-    <section id="plans" className="py-32 px-4 bg-[#0E0E0E] font-['Arial']">
+    // (AJUSTADO) Padding vertical para mobile
+    <section id="plans" className="py-16 md:py-32 px-4 bg-[#0E0E0E] font-['Arial']">
       <div className="max-w-[1240px] mx-auto">
         <div className="text-center mb-20">
           <p className="text-[#666666] text-[13px] font-bold tracking-[0.2em] mb-4 uppercase">
@@ -84,13 +99,15 @@ export default function Plans() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        {/* (AJUSTADO) Adicionado 'flex flex-col' para mobile e 'md:grid' para desktop */}
+        <div className="flex flex-col md:grid md:grid-cols-3 gap-8">
           {plans.map((plan, index) => (
             <div
               key={index}
+              // (AJUSTADO) Classes de 'order' adicionadas dinamicamente
               className={`relative p-8 rounded-2xl bg-[#141414] border flex flex-col transition-all duration-300 ${
                 plan.highlighted ? 'border-[#1BA6EC] shadow-lg shadow-[#1BA6EC]/10' : 'border-zinc-800 hover:border-zinc-700'
-              }`}
+              } ${getOrderClassName(index)}`} // <--- MUDANÇA AQUI
             >
               {plan.badge && (
                 <div className="absolute top-8 right-8">
@@ -104,7 +121,6 @@ export default function Plans() {
                 <h3 className="text-xl font-bold text-white mb-1">{plan.name}</h3>
                 <p className="text-gray-400 text-sm mb-6">{plan.period}</p>
                 
-                {/* Preço com Desconto */}
                 <div className="flex flex-col">
                   {plan.originalPrice && (
                     <span className="text-gray-500 text-sm line-through mb-1">
@@ -119,7 +135,6 @@ export default function Plans() {
                 </div>
               </div>
 
-              {/* Botão de Assinatura agora usa um link de âncora */}
               <a 
                 href={plan.checkoutLink}
                 target="_blank"
@@ -132,7 +147,6 @@ export default function Plans() {
               <div className="mb-8 p-4 bg-[#1A1A1A] rounded-xl">
                 <div className="flex justify-between items-center mb-4 text-xs">
                   <span className="text-gray-300">Inclui:</span>
-                  {/* "+12 plataformas" agora com gradiente */}
                   <span className={`font-bold ${textGradient}`}>+12 plataformas</span>
                 </div>
                 <div className="flex justify-between gap-2">
@@ -147,7 +161,6 @@ export default function Plans() {
               <ul className="space-y-4 mt-auto">
                 {plan.features.map((feature, i) => (
                   <li key={i} className="flex items-start gap-3">
-                    {/* Check colorido para TODOS os planos */}
                     <div className="mt-0.5 flex-shrink-0">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <defs>

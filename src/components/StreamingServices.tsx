@@ -11,7 +11,6 @@ const services = [
   { name: 'Crunchyroll', logo: 'https://res.cloudinary.com/dajdn7nqw/image/upload/v1762536794/chunchyroll_uxl5kt.png' },
   { name: 'Rakuten Viki', logo: 'https://res.cloudinary.com/dajdn7nqw/image/upload/v1762536794/rakuten_mbsefx.png' },
   { name: 'Apple TV+', logo: 'https://res.cloudinary.com/dajdn7nqw/image/upload/v1762536793/apple_z7vogl.png' },
-  // Troquei para uma URL pública do Premiere que geralmente tem fundo transparente e funciona bem com filtros
   { name: 'Premiere', logo: 'https://res.cloudinary.com/dajdn7nqw/image/upload/v1762539209/premiere_l4mqsv.png' },
   { name: '+18', logo: 'https://res.cloudinary.com/dajdn7nqw/image/upload/v1762536792/18_jtfvhh.png' },
 ];
@@ -20,15 +19,18 @@ export default function StreamingServices() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   return (
-    <section className="py-32 px-4 bg-[#0E0E0E] font-['Arial']">
-      <div className="max-w-[1240px] mx-auto flex flex-col lg:flex-row gap-16 items-center">
+    // Padding vertical reduzido para mobile
+    <section className="py-16 md:py-32 px-4 bg-[#0E0E0E] font-['Arial']">
+      <div className="max-w-[1240px] mx-auto flex flex-col lg:flex-row gap-12 lg:gap-16 items-center">
         
-        {/* Texto Lateral */}
-        <div className="lg:w-1/3 text-left">
+        {/* Texto centralizado no mobile */}
+        <div className="lg:w-1/3 text-center lg:text-left max-w-xl mx-auto mb-12 lg:mb-0">
           <p className="text-[#666666] text-[13px] font-bold tracking-[0.2em] mb-4 uppercase">
             VOCÊ ECONOMIZA MUITO
           </p>
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+          
+          {/* (AJUSTADO) Título: text-3xl para mobile, md:text-5xl para desktop */}
+          <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">
             <span className="bg-gradient-to-r from-[#8A00AD] to-[#1BA6EC] bg-clip-text text-transparent">
               Menos custo,
             </span>
@@ -37,13 +39,15 @@ export default function StreamingServices() {
             <br />
             Tudo no mesmo lugar.
           </h2>
-          <p className="text-gray-400 text-lg leading-relaxed">
+          
+          {/* Descrição */}
+          <p className="text-gray-400 text-base md:text-lg leading-relaxed">
             Chega de pagar várias contas. Com o KStream você economiza <strong className="text-white">R$3.876</strong> por ano. Com uma única assinatura, você tem acesso a todos os streaming, pague uma leve todos.
           </p>
         </div>
 
-        {/* Grid de Logos */}
-        <div className="lg:w-2/3 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        {/* Grid de Logos: 2 colunas no mobile */}
+        <div className="lg:w-2/3 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 w-full">
           {services.map((service, index) => (
             <div
               key={index}
@@ -57,7 +61,6 @@ export default function StreamingServices() {
               <img
                 src={service.logo}
                 alt={service.name}
-                // Filtros aplicados para garantir que logos coloridas ou pretas fiquem brancas
                 className="max-w-[80%] max-h-[60%] object-contain brightness-0 invert opacity-70 group-hover:opacity-100 transition-all"
               />
             </div>

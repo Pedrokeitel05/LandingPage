@@ -1,7 +1,7 @@
 import { ShieldCheck } from 'lucide-react';
 
 // Substitua "NomeDoSeuBot" pelo nome de usuário real do seu bot, começando com @
-const TELEGRAM_LINK = "https://t.me/Kstream_bot" 
+const TELEGRAM_LINK = "https://t.me/kstreambr?text=Ol%C3%A1!%20Desejo%20testar%20a%20plataforma." 
 
 export default function Retention() {
   return (

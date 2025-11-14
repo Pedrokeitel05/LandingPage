@@ -4,13 +4,15 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#0E0E0E] border-t border-zinc-900 pt-20 pb-8 px-4 font-['Arial']">
+    // (AJUSTADO) Padding top reduzido para mobile
+    <footer className="bg-[#0E0E0E] border-t border-zinc-900 pt-16 md:pt-20 pb-8 px-4 font-['Arial']">
       <div className="max-w-[1240px] mx-auto">
-        {/* Grid Principal - Simplificado para 3 colunas */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-24 mb-16">
+        
+        {/* (AJUSTADO) Grid: 'grid-cols-2' para mobile, 'md:grid-cols-3' para desktop */}
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-12 lg:gap-24 mb-16">
           
-          {/* Coluna 1: Logo e Slogan */}
-          <div>
+          {/* Coluna 1: Logo e Slogan (AJUSTADO) 'col-span-2' para mobile */}
+          <div className="col-span-2 md:col-span-1">
             <div className="text-2xl font-bold bg-gradient-to-r from-[#8A00AD] to-[#1BA6EC] bg-clip-text text-transparent mb-6">
               Kstream
             </div>
@@ -19,7 +21,7 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Coluna 2: Navegação Rápida */}
+          {/* Coluna 2: Navegação Rápida (Agora na 1ª col mobile, 2ª linha) */}
           <div>
             <h4 className="text-white font-bold mb-6 text-sm uppercase tracking-wider">Navegação</h4>
             <ul className="space-y-4 text-zinc-400 text-sm">
@@ -35,7 +37,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Coluna 3: Siga-nos (Apenas Instagram) */}
+          {/* Coluna 3: Siga-nos (Agora na 2ª col mobile, 2ª linha) */}
           <div>
             <h4 className="text-white font-bold mb-6 text-sm uppercase tracking-wider">Siga-nos</h4>
             <div className="flex gap-4">

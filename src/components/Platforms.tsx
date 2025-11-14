@@ -17,7 +17,8 @@ const platforms = [
   {
     name: 'Amazon',
     logo: 'https://res.cloudinary.com/dajdn7nqw/image/upload/v1762531180/amazon_i3bbng.png',
-    className: 'h-5 md:h-7 mt-2'
+    // Removido o mt-2 para alinhar no grid
+    className: 'h-5 md:h-7'
   },
   {
     name: 'Roku',
@@ -40,8 +41,8 @@ export default function Platforms() {
           FAÇA O DOWNLOAD
         </p>
 
-        {/* Título Principal */}
-        <h2 className="text-4xl md:text-[46px] font-bold text-white mb-24 leading-tight tracking-tight">
+        {/* Título Principal - Margem mobile reduzida para mb-16 */}
+        <h2 className="text-4xl md:text-[46px] font-bold text-white mb-16 md:mb-24 leading-tight tracking-tight">
           {/* Aplicando o gradiente APENAS em "Instale o KStream" */}
           <span className="bg-gradient-to-r from-[#8A00AD] to-[#1BA6EC] bg-clip-text text-transparent">
             Instale o KStream
@@ -51,15 +52,20 @@ export default function Platforms() {
           celular ou qualquer outro dispositivo.
         </h2>
 
-        {/* Logos das Plataformas */}
-        <div className="flex flex-wrap justify-center items-center gap-12 md:gap-16 px-4">
+        {/* Logos das Plataformas 
+          - Alterado para 'grid grid-cols-3' no mobile
+          - 'md:flex' reativa o layout flex para desktop
+          - gap-y-12 adiciona espaço vertical no mobile
+        */}
+        <div className="grid grid-cols-3 items-center gap-x-8 gap-y-12 md:flex md:flex-wrap justify-center md:gap-16 px-4">
           {platforms.map((platform) => (
-            <div key={platform.name} className="relative group">
+            <div key={platform.name} className="relative flex justify-center items-center"> {/* Removido 'group' */}
               <img
                 src={platform.logo}
                 alt={platform.name}
-                // Como as imagens já são brancas, basta controlar a opacidade
-                className={`${platform.className} w-auto object-contain transition-all duration-300 opacity-30 group-hover:opacity-100`}
+                // Removido 'opacity-30 group-hover:opacity-100'
+                // Adicionado 'mx-auto' para garantir centralização no grid
+                className={`${platform.className} w-auto object-contain transition-all duration-300 mx-auto`}
               />
             </div>
           ))}
